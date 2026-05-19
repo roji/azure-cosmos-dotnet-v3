@@ -1,0 +1,19 @@
+// Copyright (c) Microsoft. All rights reserved.
+
+namespace Microsoft.Azure.Cosmos.VectorData;
+
+internal static class CosmosNoSqlConstants
+{
+    internal const string VectorStoreSystemName = "azure.cosmosdbnosql";
+
+    /// <summary>
+    /// Reserved key property name in Azure CosmosDB NoSQL.
+    /// </summary>
+    internal const string ReservedKeyPropertyName = "id";
+
+    /// <summary>
+    /// Variable name for table in Azure CosmosDB NoSQL queries.
+    /// Can be any string. Example: "SELECT x.Name FROM x".
+    /// </summary>
+    internal const char ContainerAlias = 'x';
+}

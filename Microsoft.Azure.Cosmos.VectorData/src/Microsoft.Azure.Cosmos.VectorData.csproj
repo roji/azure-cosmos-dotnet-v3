@@ -1,0 +1,62 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <AssemblyName>Microsoft.Azure.Cosmos.VectorData</AssemblyName>
+    <RootNamespace>Microsoft.Azure.Cosmos.VectorData</RootNamespace>
+    <TargetFrameworks>net10.0;net8.0;netstandard2.0;net462</TargetFrameworks>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <VectorDataVersion>$(VectorDataPreviewVersion)</VectorDataVersion>
+    <VectorDataVersionSuffix>$(VectorDataPreviewSuffixVersion)</VectorDataVersionSuffix>
+    <Version Condition=" '$(VectorDataVersionSuffix)' == '' ">$(VectorDataVersion)</Version>
+    <Version Condition=" '$(VectorDataVersionSuffix)' != '' ">$(VectorDataVersion)-$(VectorDataVersionSuffix)</Version>
+    <Company>Microsoft Corporation</Company>
+    <Authors>Microsoft</Authors>
+    <Description>Azure Cosmos DB for NoSQL provider for Microsoft.Extensions.VectorData.</Description>
+    <Copyright>© Microsoft Corporation. All rights reserved.</Copyright>
+    <Title>Azure Cosmos DB for NoSQL provider for Microsoft.Extensions.VectorData</Title>
+    <PackageId>Microsoft.Azure.Cosmos.VectorData</PackageId>
+    <PackageRequireLicenseAcceptance>true</PackageRequireLicenseAcceptance>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/Azure/azure-cosmos-dotnet-v3</PackageProjectUrl>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <NoWarn>$(NoWarn);MEVD9000;MEVD9001;NU5104;CS8603;CS8777</NoWarn>
+    <PackageTags>microsoft;azure;cosmos;cosmosdb;nosql;vector;vectordata;embeddings</PackageTags>
+    <ShippingScope>External</ShippingScope>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <AdditionalFiles Include="..\..\Microsoft.Azure.Cosmos\src\stylecop.json" Link="stylecop.json" />
+    <None Include="..\..\Icon.png" Pack="true" PackagePath="" />
+    <None Include="README.md" Pack="true" PackagePath="." />
+  </ItemGroup>
+
+  <ItemGroup Condition=" '$(SdkProjectRef)' == 'True' ">
+    <ProjectReference Include="..\..\Microsoft.Azure.Cosmos\src\Microsoft.Azure.Cosmos.csproj" />
+  </ItemGroup>
+
+  <ItemGroup Condition=" '$(SdkProjectRef)' != 'True' ">
+    <PackageReference Include="Microsoft.Azure.Cosmos" Version="[$(ClientPreviewVersion)-$(ClientPreviewSuffixVersion),)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.AI.Abstractions" Version="10.5.2" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.6" />
+    <PackageReference Include="Microsoft.Extensions.VectorData.Abstractions" Version="10.5.2" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <PackageReference Include="System.Linq.AsyncEnumerable" Version="10.0.6" />
+    <PackageReference Include="System.Text.Json" Version="10.0.6" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <SigningType>Product</SigningType>
+    <SignAssembly>true</SignAssembly>
+    <DelaySign>true</DelaySign>
+    <AssemblyOriginatorKeyFile>..\..\35MSSharedLib1024.snk</AssemblyOriginatorKeyFile>
+  </PropertyGroup>
+
+</Project>
